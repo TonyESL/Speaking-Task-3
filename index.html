@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TOEFL Speaking Task 3 Practice</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(to right, #83a4d4, #b6fbff);
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      .header {
+        background-color: #00274d;
+        color: white;
+        padding: 30px 20px;
+        text-align: center;
+        font-size: 28px;
+        font-weight: bold;
+        letter-spacing: 1px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      .main-container {
+        display: flex;
+        flex-grow: 1;
+      }
+
+      .sidebar {
+        width: 250px;
+        background-color: #0c4d8b;
+        padding: 20px;
+        box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow-y: auto;
+      }
+
+      .sidebar h3 {
+        margin-top: 0;
+        color: #e8edf1;
+      }
+
+      .sidebar ul {
+        list-style-type: none;
+        padding: 0;
+      }
+
+      .sidebar li {
+        margin-bottom: 10px;
+      }
+
+      .sidebar a {
+        display: block;
+        padding: 10px;
+        text-decoration: none;
+        color: #333;
+        background-color: #e9e9e9;
+        border-radius: 8px;
+        transition: background-color 0.3s;
+      }
+
+      .sidebar a.active,
+      .sidebar a:hover {
+        background-color: #007bff;
+        color: white;
+      }
+
+      .content {
+        flex-grow: 1;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+      }
+
+      #homepage,
+      #readingSection,
+      #listeningSection,
+      #responseSection {
+        display: none;
+        flex-direction: column;
+        padding: 20px;
+        width: 100%;
+        box-sizing: border-box;
+        max-width: 900px;
+      }
+
+      .timer-bar-container {
+        width: 100%;
+        height: 40px;
+        background-color: #e0e0e0;
+        border-radius: 20px;
+        overflow: hidden;
+        margin-bottom: 30px;
+        position: relative;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      }
+
+      .timer-bar-fill {
+        height: 100%;
+        width: 100%;
+        background-color: #4caf50;
+        transition: width 1s linear, background-color 1s linear;
+      }
+
+      .timer-number {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 20px;
+        font-weight: bold;
+        color: #00274d;
+      }
+
+      .instructions {
+        background: none;
+        padding: 40px 20px;
+        text-align: center;
+        flex-grow: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .text-box {
+        background-color: white;
+        color: #00274d;
+        padding: 40px 30px;
+        border-radius: 12px;
+        max-width: 800px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        font-size: 20px;
+        line-height: 1.6;
+        overflow-y: auto;
+        max-height: 80vh;
+        margin: 0 auto;
+      }
+
+      .buttons {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 30px;
+      }
+
+      .btn {
+        background-color: #007bff;
+        color: white;
+        border: none;
+        padding: 16px 28px;
+        font-size: 18px;
+        border-radius: 8px;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease;
+        user-select: none;
+      }
+
+      .btn:hover:not(:disabled) {
+        background-color: #0056b3;
+        transform: translateY(-3px);
+      }
+
+      .btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      #recorderControls {
+        margin-top: 20px;
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        max-width: 800px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        color: #00274d;
+        text-align: center;
+      }
+
+      #recordedAudio {
+        margin-top: 15px;
+        width: 100%;
+        display: none;
+      }
+
+      #micIcon {
+        font-size: 48px;
+        color: #f44336;
+        display: none;
+        animation: pulse 1s infinite;
+        margin: 0 auto;
+      }
+
+      @keyframes pulse {
+        0% {
+          opacity: 1;
+        }
+
+        50% {
+          opacity: 0.3;
+        }
+
+        100% {
+          opacity: 1;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .text-box {
+          font-size: 18px;
+          padding: 20px;
+        }
+
+        .btn {
+          padding: 14px 24px;
+          font-size: 16px;
+        }
+
+        .main-container {
+          flex-direction: column;
+        }
+
+        .sidebar {
+          width: 100%;
+          height: auto;
+          position: relative;
+        }
+      }
+
+      .text-box .timer-bar-container {
+        margin-bottom: 20px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="header">TOEFL Speaking Task 3 Practice</div>
+    <div class="main-container">
+      <div class="sidebar">
+        <h3>Tasks</h3>
+        <ul id="taskList"></ul>
+      </div>
+      <div class="content">
+        <div id="homepage">
+          <div class="instructions">
+            <div class="text-box">
+              <h2>Welcome! 👋</h2>
+              <p>
+                First, please perform the **Microphone Check** below to ensure
+                your microphone is working correctly. Once the check is
+                complete, you can select a task from the left sidebar to start
+                practicing.
+              </p>
+              <div id="micIcon" style="display: none; margin-top: 20px">🎤</div>
+            </div>
+          </div>
+          <div class="buttons">
+            <button id="micCheckBtn" class="btn center-button">
+              Microphone Check
+            </button>
+            <button id="playMicCheckBtn" class="btn" style="display: none">
+              Play Recording
+            </button>
+          </div>
+        </div>
+
+        <div id="readingSection">
+          <div class="timer-bar-container">
+            <div class="timer-bar-fill" id="timerBar"></div>
+            <div class="timer-number" id="timerText">45</div>
+          </div>
+          <div class="instructions">
+            <div class="text-box" id="reading-passage">
+              <div id="reading-passage-text"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="listeningSection">
+          <div class="instructions">
+            <div class="text-box">
+              <img
+                id="lectureImage"
+                src=""
+                alt="Listening Image"
+                style="
+                  max-width: 100%;
+                  border-radius: 12px;
+                  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+                "
+              />
+            </div>
+          </div>
+        </div>
+
+        <div id="responseSection">
+          <div class="instructions">
+            <div
+              class="text-box"
+              id="response-question"
+              style="font-size: 22px"
+            >
+              <p
+                style="
+                  text-align: center;
+                  font-weight: bold;
+                  margin-bottom: 30px;
+                "
+              ></p>
+              <div
+                id="prepTimerContainer"
+                class="timer-bar-container"
+                style="display: none"
+              >
+                <div class="timer-bar-fill" id="prepTimerBar"></div>
+                <div class="timer-number" id="prepTimerText">30</div>
+              </div>
+              <div
+                id="speakTimerContainer"
+                class="timer-bar-container"
+                style="display: none"
+              >
+                <div class="timer-bar-fill" id="speakTimerBar"></div>
+                <div class="timer-number" id="speakTimerText">60</div>
+              </div>
+              <div
+                id="recorderControls"
+                style="display: none; text-align: center"
+              >
+                <div id="micIcon" title="Recording...">🎤</div>
+                <button
+                  id="playAudioBtn"
+                  class="btn"
+                  style="display: none; margin-right: 10px"
+                >
+                  Play Audio
+                </button>
+                <button id="downloadBtn" class="btn" style="display: none">
+                  Download
+                </button>
+                <a id="downloadLink" style="display: none"></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const homepage = document.getElementById("homepage");
+      const readingSection = document.getElementById("readingSection");
+      const listeningSection = document.getElementById("listeningSection");
+      const responseSection = document.getElementById("responseSection");
+      const micCheckBtn = document.getElementById("micCheckBtn");
+      const playMicCheckBtn = document.getElementById("playMicCheckBtn");
+      const homepageMicIcon = document.querySelector("#homepage #micIcon");
+
+      const prepTimerContainer = document.getElementById("prepTimerContainer");
+      const prepTimerBar = document.getElementById("prepTimerBar");
+      const prepTimerText = document.getElementById("prepTimerText");
+      const speakTimerContainer = document.getElementById(
+        "speakTimerContainer"
+      );
+      const speakTimerBar = document.getElementById("speakTimerBar");
+      const speakTimerText = document.getElementById("speakTimerText");
+      const recorderControls = document.getElementById("recorderControls");
+      const responseMicIcon = document.querySelector(
+        "#responseSection #micIcon"
+      );
+
+      const playAudioBtn = document.getElementById("playAudioBtn");
+      const downloadBtn = document.getElementById("downloadBtn");
+      const downloadLink = document.getElementById("downloadLink");
+      const readingPassage = document.getElementById("reading-passage-text");
+      const lectureImage = document.getElementById("lectureImage");
+      const responseQuestion = document.querySelector("#response-question p");
+      const taskList = document.getElementById("taskList");
+      const header = document.querySelector(".header");
+
+      let mediaRecorder;
+      let audioChunks = [];
+      let audioUrl = "";
+      let microphoneEnabled = false;
+      let globalStream = null;
+      let currentAudio = null;
+      let timerInterval = null;
+      let micCheckAudioUrl = null;
+      let isRecording = false;
+      let currentMicCheckState = "initial"; // 'initial', 'recording', 'ready_to_play', 'complete'
+
+      const exercises = [
+        {
+          readingTitle: "Flow",
+          readingText:
+            "In psychology, the feeling of complete and energized focus in an activity is called flow. Flow is characterized by complete absorption in what one does, and a significant transformation of one's sense of time. It is a mental state in which a person performing an activity is fully immersed in a feeling of energized focus, full involvement, and enjoyment in the process of the activity. In essence, flow is characterized by intense concentration on the present, a feeling of spontaneous control of the situation, and a significant transformation of the sense of time.",
+          lectureImage: "images/lecture.png",
+          passageAudio: "Audios/passage1.mp3",
+          questionText:
+            "Explain flow and how the example used by the professor illustrates the concept.",
+        },
+        {
+          readingTitle: "Chant in Poetry",
+          readingText:
+            "Chant is the rhythmic speaking or signing of words or sounds, often primarily on one or two pitches called reciting tones. It is one or the features that affect greatly in poetry. There are two ways that a chant is formed in poetry. A chant is formed accidentally when inspired by a certain action. The other method is by deliberate action, when a poet deliberately creates a situation to think of a poetical sentiment, and this is more widely used in making of a chant. ",
+          lectureImage: "images/lecture.png",
+          passageAudio: "Audios/passage2.mp3",
+          questionText:
+            "Explain chant in poetry and how the example used by the professor illustrates the concept.",
+        },
+        {
+          readingTitle: "Behavior Modification",
+          readingText:
+            "Individuals often modify their behavior based on what they have learned about the possible consequences of their actions. When an individual learns through experience that a certain behavior results in pleasant consequences, that behavior is likely to be repeated. An unpleasant consequence, on the other hand, discourages further repetition of the behavior. While behavior modification can be observed in experiments, it also occurs frequently in everyday settings, whenindividuals change their behavior based on what they have learned about the consequences of that behavior.",
+          lectureImage: "images/lecture.png",
+          passageAudio: "Audios/passage3.mp3",
+          questionText:
+            "Using the example from the lecture, explain what behavior modification is and how it works.",
+        },
+        {
+          readingTitle: "Ecosystem",
+          readingText:
+            "This is a system formed by the interaction of a community of organisms with their environment. They try to preserve the environment by a system of interacting and interdependent relationships. Thus, the environment is harmed intentionally or unintentionally through the living and nonliving components of the system. In this case, resilience allows the ecosystem to return to its original shape after an unpleasant situation ",
+          lectureImage: "images/lecture.png",
+          passageAudio: "Audios/passage4.mp3",
+          questionText:
+            "Using points and examples from the lecture, explain how the ecosystem is reestored in a resilient system.",
+        },
+        {
+          readingTitle: "Climate Change",
+          readingText:
+            "Climate change refers to the variation in the Earth's global climate or in regional climates over time. It describes changes in the variability or average state of the atmosphere - or average weather-over time scales ranging from decades to millions of years. Higher temperatures threaten dangerous consequences: drought, disease, floods and lost ecosystems. Climate change affects not only humans but animals and natural resources all around.",
+          lectureImage: "images/lecture.png",
+          passageAudio: "Audios/passage5.mp3",
+          questionText:
+            "Explain climate change and how the professor illustrates the concept.",
+        },
+        {
+          readingTitle: "Network Theory",
+          readingText:
+            "Network theory is a mathematical concept in which points, called nodes, interact or link with other nodes. By studying the interactions in a network, patterns are identified that explain complex phenomena. Scientists use this theory to study and explain behavior in fields as diverse as economics and nature ecology. Networks can be identified in many places. There are transportation networks, such as rail lines and shipping routes; communication networks, such as phone and computer networks, and social networks, both online and in the everyday interactions of people among and between groups. By studying networks, analysts can determine how to improve features of the network, or how to break a network.",
+          lectureImage: "images/lecture.png",
+          passageAudio: "Audios/passage6.mp3",
+          questionText:
+            "Explain network theory and how the example used by the professor illustrates the concept.",
+        },
+        {
+          readingTitle: "The Equity Theory",
+          readingText:
+            "The equity theory of employee satisfaction in business focuses on comparisons between employees; the basis of this theory is that workers in an organization evaluate their treatment by the organization by comparing their treatment to the treatment of other workers in the organization. According to this theory, workers evaluate their return for contribution, what they contribute to the company and what they receive in return for it, and compare their return for contribution to what other employees contribute and receive in return. A worker who receives a return for contribution that is equal to or greater than the return for contribution of other employees will be content, while a worker whose return for contribution is less will not be content.",
+          lectureImage: "images/lecture.png",
+          passageAudio: "Audios/passage7.mp3",
+          questionText:
+            "Explain the equity theory and how the information used by the professor illustrates the concept.",
+        },
+        {
+          readingTitle: "The Polynesian Migration",
+          readingText:
+            "One of the greatest migrations in history, one that perhaps is not traditionally given adequate credit, is the Polynesian migration throughout a 20,000-square-mile area of the Pacific Ocean. Around 4,000 years ago, the Polynesians began spreading out to cover the islands that are in a triangle from Hawaii in the north, to New Zealand in the South, and to Easter Island in the east. The Polynesians managed to cover this vast area of the Pacific Ocean using outrigger canoes, which are a type of vessel composed of two tree trunks joined together by a platform on which humans and animals rode across vast areas of the ocean.",
+          lectureImage: "images/lecture.png",
+          passageAudio: "Audios/passage8.mp3",
+          questionText:
+            "Summarize the text and explain how the information used by the professor adds to the information presented in the reading.",
+        },
+        {
+          readingTitle: "Nonverbal Communication",
+          readingText:
+            'Nonverbal communication is any kind of communication that takes place without the use of words. It can refer to facial expressions such as smiling or frowning; it can refer to movements of the head such as nodding the head to show agreement or shaking it to show disagreement; it can refer to hand gestures such as offering the hand to shake in greeting or waving the hand to say "hello" or "good-bye." It can refer to the way that one stands or sits, or how one walks. Nonverbal communication can also refer to a whole host of other ways of communicating without words inasmuch as nonverbal communication is limited only by exclusion: it is any type of communication without words. Communication is verbal if words are used; it is nonverbal if words are not used.',
+          lectureImage: "images/lecture.png",
+          passageAudio: "Audios/passage9.mp3",
+          questionText:
+            "Explain nonverbal communication and how the example used by the professor illustrates the concept.",
+        },
+        {
+          readingTitle: "Supersonic Speed",
+          readingText:
+            'The terms "subsonic" and "supersonic" are used to describe the speed of various aircraft in relation to the speed of sound. Subsonic aircraft fly at speeds that are slower than the speed of sound, and supersonic aircraft fly at speeds that are faster than the speed of sound. Austrian physicist Ernst Mach (1838-1916) was a pioneer in the study of objects moving faster than the speed of sound and the shock waves that they produce; as a result, the term "Mach" is used to describe the speed of supersonic aircraft. An aircraft flying at Mach 1 is flying at the speed of sound, and an aircraft flying at twice the speed of sound is flying at Mach 2.',
+          lectureImage: "images/lecture.png",
+          passageAudio: "Audios/passage10.mp3",
+          questionText:
+            "Explain supersonic speed and how the example used by the professor illustrates the concept.",
+        },
+        {
+          readingTitle: "Great Ape Communication",
+          readingText:
+            "Quite a few scientific studies have been conducted on communication by the great apes, a group of primates composed of gorillas, chimpanzees, and orangutans. What has been concluded in these studies is that the great apes communicate in a variety of ways that include, but are not limited to, facial expressions, gestures with their appendages, and a variety of calls. The large primates use this wide variety of methods of communication to express a broad range of ideas to other members of their group, such as anger, fear, approaching danger, dominance over the group, or acceptance of members into the group.",
+          lectureImage: "images/lecture.png",
+          passageAudio: "Audios/passage11.mp3",
+          questionText:
+            "Explain great ape communication and how the example used by the professor illustrates the concept.",
+        },
+        {
+          readingTitle: "Somnambulism",
+          readingText:
+            "Somnambulism, or sleepwalking, is a sleep disorder that can occur in both children and adults. Its causes are not known but are thought to be related to fatigue, severe exhaustion, anxiety, or reaction to drugs. While someone is sleepwalking, he or she may take part in simple actions such as sitting up or getting up and walking around before returning to bed; more complex activities such as getting dressed, washing dishes, moving furniture, and even operating machines such as cars have been noted among some sleepwalkers. Some episodes of sleepwalking are very brief, lasting only seconds or minutes; longer episodes can last an hour or more.",
+          lectureImage: "images/lecture.png",
+          passageAudio: "Audios/passage12.mp3",
+          questionText:
+            "Explain somnambulism and how the example used by the professor illustrates the concept.",
+        },
+        {
+          readingTitle: "Formation of the Solar System",
+          readingText:
+            "Around 5 billion years ago, what is today our Solar System was most likely a spinning cloud of gas and dust. The vast majority of gas and dust in this cloud began clumping together to form our Sun, and some of the rest of the material began forming clumps that became the planets in our Solar System, including our Earth. As our planet came together, it formed into a globe with a layered structure. The way that this layered structure ended up was with the heavier material in the middle of the globe and the lighter material on the outside surrounding the heavier material.",
+          lectureImage: "images/lecture.png",
+          passageAudio: "Audios/passage13.mp3",
+          questionText:
+            "Explain the formation of the solar system and how the example used by the professor illustrates the concept.",
+        },
+        {
+          readingTitle: "Nullification",
+          readingText:
+            "The issue of nullification was one that was faced by the United States early in the history of the country. As the country was becoming established, there was a lack of clarification as to the balance of power between the states and the federal government. Nullification was a doctrine by which states believed they could nullify, or refuse to accept, laws passed by the federal government of the United States. In other words, states that believed in their right to nullification believed that they had the authority to reject laws passed by the federal government: the federal government, of course. believed that the states did not have the right to reject federal laws.",
+          lectureImage: "images/lecture.png",
+          passageAudio: "Audios/passage14.mp3",
+          questionText:
+            "Explain nullification and how the example used by the professor illustrates the concept.",
+        },
+        {
+          readingTitle: "Polling",
+          readingText:
+            "Polling is, of course, a survey of certain people to find out how they feel about an issue or about a candidate for a government post in an election. Polling involves, simply asking people how they feel about an issue or a person and then tallying the results. When it is not feasible to contact everyone involved to find out what each person thinks because there are, for example, too many people to contact each one individually, then a representative sample of people can be polled and the results of the representative sample can be attributed to the population as a whole.",
+          lectureImage: "images/lecture.png",
+          passageAudio: "Audios/passage15.mp3",
+          questionText:
+            "Explain polling and how the example used by the professor illustrates the concept.",
+        },
+        {
+          readingTitle: "Leadership Roles",
+          readingText:
+            "Have you ever considered the various roles that a group leader might take on? There can be many different kinds of leadership roles in groups; two of the many possible kinds of leadership  roles are instrumental  leadership and expressive leadership. Instrumental leadership is group  leadership that emphasizes the completion of tasks by the group. Instrumental leadership is focused on getting the task done. Expressive leadership is different from instrumental leadership. Expressive is leadership that is concerned with the well being of the group. Expressive leadership is leadership that is concerned with ensuring that all members of the group are comfortable working together.",
+          lectureImage: "images/lecture.png",
+          passageAudio: "Audios/passage16.mp3",
+          questionText:
+            "Explain leadership roles and how the example used by the professor illustrates the concept.",
+        },
+        {
+          readingTitle: "The Dead Sea",
+          readingText:
+            "The Middle Eastern body of water called Bahr Lut in Arabic is known as the Dead Sea in English. This body of water is said to be dead not because it is the dried-out remnant of a formerly living sea but instead because its high salinity makes it difficult for life-forms to survive in it. The Dead Sea is a landlocked body of water with the Jordan River as its source and no outlet. Its high salt content, which results from the rapid evaporation due to the area's extremely high temperatures, makes it the saltiest body of water on Earth.",
+          lectureImage: "images/lecture.png",
+          passageAudio: "Audios/passage17.mp3",
+          questionText:
+            "Explain the Dead Sea and how the example used by the professor illustrates the concept.",
+        },
+        {
+          readingTitle: "Birds of Prey",
+          readingText:
+            "Many people assume that raptor is the word properly used to designate all birds of prey. In fact, raptors are a group with three basic traits that many flesh-eating birds do not share. First, a raptor has strong feet and claws that it uses to capture prey. Second, a raptor has well-developed eyesight. This facilitates hunting from the air. Finally, a raptor has a hooked or curved beak for tearing flesh.",
+          lectureImage: "images/lecture.png",
+          passageAudio: "Audios/passage18.mp3",
+          questionText:
+            "Explain birds of prey and how the example used by the professor illustrates the concept.",
+        },
+        {
+          readingTitle: "Heart Valve Replacement",
+          readingText:
+            "Valves in the heart regulate the flow of blood, like gates or the locks of a canal. When a valve malfunctions and needs to be replaced, several factors need to be considered. The biggest is the age of the patient. Younger patients require valves that will last for many years; they also tend to be healthy enough to withstand courses of supplementary treatment that are hard on the body. Older patients, on the other hand, are often too weak for such supplementary treatments and can make do with replacement valves that are less durable.",
+          lectureImage: "images/lecture.png",
+          passageAudio: "Audios/passage19.mp3",
+          questionText:
+            "Explain heart valve replacement and how the example used by the professor illustrates the concept.",
+        },
+        {
+          readingTitle: "Cross-Cultural Communication",
+          readingText:
+            "What is culture, and how does someone recognize an aspect of culture? Communicating across cultures requires understanding what is seen and unseen. Craig Storti, an author and speaker with expertise in cross-cultural communication, observed that culture is aptly compared to an iceberg, in that we can see only the visible section of an iceberg above the water line, but a much larger portion is invisible beneath the sea. Culture, too, has aspects that are observable and other aspects that are hidden; the seen is only one part of the whole picture. In communicating across cultures, sensitivity is required not only to what is seen and spoken, but also to what is unseen and as yet unknown. Most problematic are everyday practices that people learn from childhood and never think about except when an outsider behaves differently. Those moments bring great embarrassment or great laughter.",
+          lectureImage: "images/lecture.png",
+          passageAudio: "Audios/passage20.mp3",
+          questionText:
+            "Explain cross-cultural communication and how the example used by the professor illustrates the concept.",
+        },
+      ];
+
+      // Functions to manage UI state
+      function showSection(sectionId) {
+        const sections = [
+          homepage,
+          readingSection,
+          listeningSection,
+          responseSection,
+        ];
+        sections.forEach((section) => {
+          section.style.display = "none";
+        });
+        document.getElementById(sectionId).style.display = "flex";
+      }
+
+      function setActiveTaskLink(index) {
+        const taskLinks = document.querySelectorAll(".task-link");
+        taskLinks.forEach((link) => link.classList.remove("active"));
+        if (index !== null) {
+          taskLinks[index].classList.add("active");
+        }
+      }
+
+      // Functions for audio management
+      function playAudio(src, onEndedCallback) {
+        if (currentAudio) {
+          currentAudio.pause();
+          currentAudio.currentTime = 0;
+        }
+        currentAudio = new Audio(src);
+        currentAudio.play();
+        currentAudio.onended = onEndedCallback;
+      }
+
+      // --- New Mic Check Logic ---
+      micCheckBtn.addEventListener("click", async () => {
+        if (currentMicCheckState === "initial") {
+          try {
+            globalStream = await navigator.mediaDevices.getUserMedia({
+              audio: true,
+            });
+            mediaRecorder = new MediaRecorder(globalStream);
+            audioChunks = [];
+            mediaRecorder.ondataavailable = (e) => audioChunks.push(e.data);
+
+            mediaRecorder.onstop = () => {
+              const audioBlob = new Blob(audioChunks, { type: "audio/webm" });
+              micCheckAudioUrl = URL.createObjectURL(audioBlob);
+
+              micCheckBtn.style.display = "none";
+              playMicCheckBtn.style.display = "inline-block";
+              homepageMicIcon.style.display = "none";
+              currentMicCheckState = "ready_to_play";
+            };
+
+            mediaRecorder.start();
+            homepageMicIcon.style.display = "block";
+            micCheckBtn.textContent = "Recording (5s)...";
+            micCheckBtn.disabled = true;
+            currentMicCheckState = "recording";
+
+            setTimeout(() => {
+              if (mediaRecorder && mediaRecorder.state === "recording") {
+                mediaRecorder.stop();
+              }
+            }, 5000);
+          } catch (err) {
+            alert(
+              "No se pudo acceder al micrófono. Por favor, revisa los permisos: " +
+                err.message
+            );
+            micCheckBtn.disabled = false;
+            homepageMicIcon.style.display = "none";
+            currentMicCheckState = "initial";
+          }
+        }
+      });
+
+      playMicCheckBtn.addEventListener("click", () => {
+        if (currentMicCheckState === "ready_to_play") {
+          playMicCheckBtn.textContent = "Playing...";
+          playMicCheckBtn.disabled = true;
+          const audio = new Audio(micCheckAudioUrl);
+          audio.play();
+          audio.onended = () => {
+            playMicCheckBtn.textContent = "Microphone Check Complete ✅";
+            playMicCheckBtn.style.backgroundColor = "#28a745";
+            microphoneEnabled = true;
+            document.querySelector("#homepage .text-box").innerHTML = `
+                      <h2>Microphone is Ready! ✅</h2>
+                      <p>Now, you can select a task from the left sidebar to begin your practice. The microphone will be ready for your response.</p>
+                  `;
+            currentMicCheckState = "complete";
+          };
+        }
+      });
+
+      // --- Event Listeners ---
+      taskList.addEventListener("click", (e) => {
+        if (e.target.matches(".task-link")) {
+          e.preventDefault();
+          const taskId = parseInt(e.target.dataset.taskId, 10);
+          if (!microphoneEnabled) {
+            alert(
+              "Please complete the Microphone Check on the homepage before starting an exercise."
+            );
+            return;
+          }
+          startExercise(taskId);
+        }
+      });
+
+      playAudioBtn.addEventListener("click", () => {
+        if (audioUrl) {
+          const audio = new Audio(audioUrl);
+          audio.play();
+        }
+      });
+
+      downloadBtn.addEventListener("click", () => {
+        downloadLink.click();
+      });
+
+      // --- Core Exercise Logic ---
+      function startExercise(index) {
+        resetExerciseState();
+        currentExercise = index;
+        setActiveTaskLink(index);
+
+        const ex = exercises[index];
+        readingPassage.innerHTML = `<h2>${ex.readingTitle}</h2><p>${ex.readingText}</p>`;
+        showSection("readingSection");
+        header.textContent = "Read the passage";
+        playAudio("Audios/read.mp3", () => startReadingTimer(45));
+      }
+
+      function resetExerciseState() {
+        clearTimeout(timerInterval);
+        if (currentAudio) {
+          currentAudio.pause();
+          currentAudio.currentTime = 0;
+        }
+        if (mediaRecorder && mediaRecorder.state === "recording") {
+          mediaRecorder.stop();
+        }
+        recorderControls.style.display = "none";
+      }
+
+      function startReadingTimer(duration) {
+        document.getElementById("timerBar").parentElement.style.display =
+          "block";
+        let timer = duration;
+        document.getElementById("timerBar").style.width = "100%";
+        timerInterval = setInterval(() => {
+          document.getElementById("timerText").textContent = timer;
+          document.getElementById("timerBar").style.width =
+            (timer / duration) * 100 + "%";
+          timer--;
+          if (timer < 0) {
+            clearTimeout(timerInterval);
+            document.getElementById("readingSection").style.display = "none";
+            startListeningSection();
+          }
+        }, 1000);
+      }
+
+      function startListeningSection() {
+        const ex = exercises[currentExercise];
+        lectureImage.src = ex.lectureImage;
+        showSection("listeningSection");
+        header.textContent = "Lecture";
+        playAudio("Audios/listen.mp3", () => {
+          playAudio(ex.passageAudio, () => startResponseSection());
+        });
+      }
+
+      function startResponseSection() {
+        const ex = exercises[currentExercise];
+        showSection("responseSection");
+        header.textContent = "Response";
+        responseQuestion.textContent = ex.questionText;
+        playAudio("Audios/preparation.mp3", () => startPreparationTimer(30));
+      }
+
+      function startPreparationTimer(duration) {
+        let timer = duration;
+        prepTimerContainer.style.display = "block";
+        prepTimerBar.style.width = "100%";
+        prepTimerText.textContent = timer;
+
+        timerInterval = setInterval(() => {
+          prepTimerText.textContent = timer;
+          prepTimerBar.style.width = (timer / duration) * 100 + "%";
+          timer--;
+          if (timer < 0) {
+            clearTimeout(timerInterval);
+            prepTimerContainer.style.display = "none";
+            playSpeakAudio();
+          }
+        }, 1000);
+      }
+
+      function playSpeakAudio() {
+        playAudio("Audios/speak.mp3", () => startSpeakTimerAndRecording(60));
+      }
+
+      async function startSpeakTimerAndRecording(duration) {
+        if (!microphoneEnabled) {
+          alert(
+            "Please complete the Microphone Check on the homepage before starting an exercise."
+          );
+          return;
+        }
+
+        let timer = duration;
+        speakTimerContainer.style.display = "block";
+        speakTimerBar.style.width = "100%";
+        speakTimerText.textContent = timer;
+        recorderControls.style.display = "block";
+        responseMicIcon.style.display = "inline-block";
+        playAudioBtn.style.display = "none";
+        downloadBtn.style.display = "none";
+
+        audioChunks = [];
+        mediaRecorder = new MediaRecorder(globalStream);
+        mediaRecorder.ondataavailable = (e) => audioChunks.push(e.data);
+        mediaRecorder.onstop = () => {
+          const audioBlob = new Blob(audioChunks, { type: "audio/webm" });
+          audioUrl = URL.createObjectURL(audioBlob);
+          responseMicIcon.style.display = "none";
+          playAudioBtn.style.display = "inline-block";
+          downloadBtn.style.display = "inline-block";
+          downloadLink.href = audioUrl;
+          downloadLink.download = `response_exercise${
+            currentExercise + 1
+          }.webm`;
+        };
+
+        mediaRecorder.start();
+        timerInterval = setInterval(() => {
+          speakTimerText.textContent = timer;
+          speakTimerBar.style.width = (timer / duration) * 100 + "%";
+          timer--;
+          if (timer < 0) {
+            clearTimeout(timerInterval);
+            if (mediaRecorder && mediaRecorder.state === "recording") {
+              mediaRecorder.stop();
+            }
+            speakTimerContainer.style.display = "none";
+          }
+        }, 1000);
+      }
+
+      // --- Dynamic Task List Generation ---
+      function renderTaskList() {
+        taskList.innerHTML = "";
+        exercises.forEach((exercise, index) => {
+          const listItem = document.createElement("li");
+          const link = document.createElement("a");
+          link.href = "#";
+          link.classList.add("task-link");
+          link.dataset.taskId = index;
+          link.textContent = `Task ${index + 1}`;
+          listItem.appendChild(link);
+          taskList.appendChild(listItem);
+        });
+      }
+
+      // Initial setup
+      renderTaskList();
+      showSection("homepage");
+      setActiveTaskLink(null);
+    </script>
+  </body>
+</html>
